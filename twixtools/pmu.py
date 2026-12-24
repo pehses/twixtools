@@ -200,7 +200,7 @@ class PMUblockVA61():
                     for signal_key in events_VA61:
                         self.trigger[signal_key] = block==events_VA61[signal_key]
                 else:
-                    self.signal[key] = block.astype(float) * divisor + offset
+                    self.signal[key] = (block.astype(float) + ref_value) * divisor + offset
             i += size_one*nb_samples + added_bytes
 
     def get_timestamp(self, key, trigger=False):
